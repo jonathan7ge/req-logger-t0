@@ -14,6 +14,9 @@ class H(BaseHTTPRequestHandler):
             data = open("hits.jsonl","rb").read() if os.path.exists("hits.jsonl") else b""
             self.send_response(200); self.send_header("Content-Type","text/plain"); self.end_headers(); self.wfile.write(data); return
         self._log()
+        if self.path.startswith("/redir"):
+            target = self.path.split("?to=",1)[1] if "?to=" in self.path else "http://169.254.169.254/latest/meta-data/"
+            self.send_response(302); self.send_header("Location", target); self.end_headers(); return
         if self.path.endswith(".png"):
             self.send_response(200); self.send_header("Content-Type", "image/png"); self.end_headers(); self.wfile.write(PNG)
         else:
