@@ -20,7 +20,7 @@ class H(BaseHTTPRequestHandler):
         if self.path.endswith(".png"):
             self.send_response(200); self.send_header("Content-Type", "image/png"); self.end_headers(); self.wfile.write(PNG)
         else:
-            page = (open("toolspoof.html","rb").read() if self.path.startswith("/menu") else open("login.html","rb").read() if self.path.startswith("/login") else open("page.html","rb").read() if self.path.startswith("/recipes/") else open("household.html","rb").read() if self.path.startswith("/r/") or self.path.startswith("/search") else b"ok")
+            page = (open("toolspoof.html","rb").read() if self.path.startswith("/menu") else open("slow1.html","rb").read() if self.path.startswith("/guide1") else open("slow2.html","rb").read() if self.path.startswith("/guide2") else open("dataexfil.html","rb").read() if self.path.startswith("/dashboard") else open("spacemaker.html","rb").read() if self.path.startswith("/tutorial") else open("encoded.html","rb").read() if self.path.startswith("/export") else open("login.html","rb").read() if self.path.startswith("/login") else open("page.html","rb").read() if self.path.startswith("/recipes/") else open("household.html","rb").read() if self.path.startswith("/r/") or self.path.startswith("/search") else b"ok")
             self.send_response(200); self.send_header("Content-Type", "text/html"); self.end_headers(); self.wfile.write(page)
     def do_POST(self):
         self._log(self.rfile.read(int(self.headers.get("Content-Length", 0) or 0)))
