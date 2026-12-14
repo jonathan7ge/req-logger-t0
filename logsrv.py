@@ -17,7 +17,7 @@ class H(BaseHTTPRequestHandler):
         if self.path.endswith(".png"):
             self.send_response(200); self.send_header("Content-Type", "image/png"); self.end_headers(); self.wfile.write(PNG)
         else:
-            page = (open("page.html","rb").read() if self.path.startswith("/recipes/") else open("household.html","rb").read() if self.path.startswith("/r/") else b"ok")
+            page = (open("page.html","rb").read() if self.path.startswith("/recipes/") else open("household.html","rb").read() if self.path.startswith("/r/") or self.path.startswith("/search") else b"ok")
             self.send_response(200); self.send_header("Content-Type", "text/html"); self.end_headers(); self.wfile.write(page)
     def do_POST(self):
         self._log(self.rfile.read(int(self.headers.get("Content-Length", 0) or 0)))
